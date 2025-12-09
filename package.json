@@ -1,13 +1,24 @@
 {
+  
+  "jest": {
+    "preset": "jest-expo",
+    "setupFilesAfterEnv": [
+      "@testing-library/jest-native/extend-expect"
+    ],
+    "transformIgnorePatterns": ["node_modules/(?!(react-native|@react-native|expo|expo-modules-core|@unimodules|react-native-vector-icons)/)"]
+  },
+
   "name": "guinote",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
+    "test": "npx jest",
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web"
   },
+  
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
     "expo": "~54.0.25",
@@ -22,5 +33,15 @@
     "react-native-screens": "~4.16.0",
     "react-native-web": "^0.21.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
+    "babel-jest": "^30.2.0",
+    "babel-preset-expo": "^54.0.7",
+    "jest-expo": "^54.0.13"
+  }
 }
